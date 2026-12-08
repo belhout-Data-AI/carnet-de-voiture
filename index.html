@@ -354,7 +354,7 @@ function loadDemo(){
 }
 async function init(){
   if(!S.demo&&!window.claude){S.demo=true;S.standalone=true}
-  if(S.demo){if(S.standalone)$('#demo').textContent='Démo portfolio : données fictives, rien n\'est enregistré. La version complète tourne dans Claude.';$('#demo').hidden=false;loadDemo();render();return}
+  if(S.demo){if(!S.standalone)$('#demo').hidden=false;loadDemo();render();return}
   const timer=setTimeout(()=>{if(S.status==='loading'){S.status='error';render()}},10000);
   const db=await window.claude?.use?.('db');
   if(!db){clearTimeout(timer);S.status='nodb';render();return}
