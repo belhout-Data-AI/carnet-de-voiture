@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Carnet de voiture : suivi du kilométrage, des pleins, de l'entretien et des trajets, avec lecture de photos par Claude.">
 <title>Carnet de voiture</title>
+<meta name="claude:search" content="Carnet de voiture sur téléphone : suivi du kilométrage, des pleins, des dépenses et des trajets, avec prévision des km. Plan d'entretien avec états et rappels dans l'agenda, diagnostic guidé à la voix avec garde-fous de sécurité, résumé de la semaine. Bandeau bleu façon panneau routier et compteur à tambours.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -68,7 +69,7 @@ input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:20px}
 .choices>:last-child:nth-child(odd){grid-column:1/-1;min-height:72px}
-.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.four button{font-size:15px}
 .spend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 4px}
 .spend .num{font-size:clamp(20px,5vw,26px)}
 .spend .stat:first-child{grid-column:auto}
@@ -136,8 +137,8 @@ ul.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;a
 .li-sub{font-size:14px;color:var(--mute)}
 .del{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;font:500 14px Barlow,sans-serif;padding:0 10px}
 .del.arm{border-color:var(--red);color:var(--red)}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:5}
-nav button{min-height:60px;border:0;background:transparent;color:var(--mute);font-size:15px;padding:0 2px;font-weight:600;cursor:pointer;border-top:3px solid transparent}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:5}
+nav button{min-height:60px;border:0;background:transparent;color:var(--mute);font-size:14px;padding:0 2px;font-weight:600;cursor:pointer;border-top:3px solid transparent}
 nav button[aria-current=page]{color:var(--blue2);border-top-color:var(--blue2)}
 .hero-grid{display:grid;gap:8px}
 .stage{position:relative;height:220px;margin-inline:-8px}
@@ -169,6 +170,33 @@ legend{font-size:15px;font-weight:500;padding:0;margin-bottom:6px}
 .crows.anim .track i{animation:wid .8s cubic-bezier(.2,.8,.2,1) backwards}@keyframes wid{from{width:0}}
 .sl{animation:sl .35s ease-out}.sr{animation:sr .35s ease-out}@keyframes sl{from{transform:translateX(28px);opacity:0}}@keyframes sr{from{transform:translateX(-28px);opacity:0}}
 .mb .col{transition:opacity .25s}.mb:hover .col{opacity:.75}.mb.sel .col{opacity:1}}
+.chipst{display:inline-block;font:600 13px Barlow,sans-serif;padding:1px 8px;border-radius:10px;vertical-align:2px;margin-left:4px}
+ul.maint li{grid-template-columns:minmax(0,1fr) auto}
+.mact{display:grid;gap:6px}
+.dr-row{border:1px solid var(--line);border-radius:10px;padding:12px;gap:10px;opacity:.75}.dr-row.on{opacity:1;border-color:var(--blue2)}
+ul.refs{list-style:none;margin:0;padding:0;display:grid;gap:4px}ul.refs li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;font-size:15px}
+.glinks{margin:6px 0 0;padding-left:18px}.glinks a{color:inherit}
+.nextc{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--blue2);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;padding:12px 14px;margin-bottom:20px;cursor:pointer;min-height:44px}
+.nextc.st-retard{border-left-color:var(--red)}.nextc.st-bientot{border-left-color:var(--yel)}.nextc.st-ok{border-left-color:var(--ok)}
+.nextc .lab{font-size:14px;color:var(--mute)}.nextc b{font:600 22px "Barlow Semi Condensed",sans-serif}
+.week{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0 24px;display:grid;gap:8px}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.wk-h h2{margin:0}
+ul.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.wk li{display:grid;grid-template-columns:1.6em minmax(0,1fr);font-size:15px}
+.wk-retard{color:var(--red)}
+.hlink{display:inline-block;margin-top:8px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:6px 14px;min-height:36px;background:transparent;font:500 15px Barlow,sans-serif;cursor:pointer}
+.danger{background:var(--redbg);color:var(--ink);border:2px solid var(--red);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.danger b{display:block;color:var(--red);font:700 22px "Barlow Semi Condensed",sans-serif}.danger ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}.danger a{color:var(--red);font-weight:600}
+.dg-tools{display:flex;gap:10px;flex-wrap:wrap}.pick{display:inline-flex;align-items:center}
+.mic{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Barlow Semi Condensed",sans-serif;cursor:pointer;flex:none}
+.mic.on{background:var(--red);border-color:var(--red);color:#fff}
+.dg-sym,.dg-t{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin-bottom:10px}
+.dg-res{background:var(--panel);border-radius:12px;padding:14px 16px;margin:12px 0;display:grid;gap:6px}
+.urg{display:inline-block;justify-self:start;font:700 18px "Barlow Semi Condensed",sans-serif;padding:3px 12px;border-radius:8px}.urg.sm{font-size:14px;padding:2px 8px;white-space:nowrap}
+ol.causes{margin:4px 0 0;padding-left:20px;display:grid;gap:8px}
+.dg-q{background:var(--wash);border-radius:12px;padding:14px 16px;margin-top:12px}.dg-q>b{font:600 22px "Barlow Semi Condensed",sans-serif}
+.dg-row{display:flex;gap:8px;align-items:center}
+pre.resume{white-space:pre-wrap;font:15px/1.45 Barlow,system-ui,sans-serif;margin:0}
+details.dgd summary{list-style:none}
 </style>
 
 <div id="demo" class="demo" hidden>Mode démo : données d'exemple, rien n'est enregistré.</div>
@@ -176,9 +204,10 @@ legend{font-size:15px;font-weight:500;padding:0;margin-bottom:6px}
 <nav id="nav" hidden>
 <button data-tab="home">Accueil</button>
 <button data-tab="add">Ajouter</button>
+<button data-tab="maint">Entretien</button>
+<button data-tab="diag">Diagnostic</button>
 <button data-tab="trips">Trajets</button>
 <button data-tab="history">Historique</button>
-<button data-tab="car">Ma voiture</button>
 </nav>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/GLTFLoader.js"></script>
@@ -198,7 +227,7 @@ const CATS=['Vidange','Filtres','Freins','Pneus','Batterie','Distribution','Embr
 const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 const f1=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const f2=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const S={trips:[],tview:'local',selRoute:null,selPlace:null,slide:0,per:{kind:'an',ref:Date.UTC(new Date().getFullYear(),0,1)},car:null,readings:[],fuel:[],ents:[],htab:'km',plan:null,demo:location.hash==='#demo',db:null,sample:null,status:'loading',tab:'home',mode:'manuel',photo:null,reading:false,armed:null};
+const S={planDoc:null,diags:[],draft:null,dg:null,dict:null,downloads:null,listening:false,prefill:null,dtarget:null,voyant:null,trips:[],tview:'local',selRoute:null,selPlace:null,slide:0,per:{kind:'an',ref:Date.UTC(new Date().getFullYear(),0,1)},car:null,readings:[],fuel:[],ents:[],htab:'km',plan:null,demo:location.hash==='#demo',db:null,sample:null,status:'loading',tab:'home',mode:'manuel',photo:null,reading:false,armed:null};
 
 /* ---------- données ---------- */
 const sorted=()=>[...S.readings].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.km-b.km);
@@ -295,6 +324,9 @@ const store={
   async addTrips(month,list){if(S.demo){const ids=new Set(S.trips.map(t=>t.id));S.trips.push(...list.filter(t=>!ids.has(t.id)));return}
     const ref=S.db.doc('trajets/'+month),cur=await ref.get(),old=cur.exists?(cur.data().trips||[]):[],ids=new Set(old.map(t=>t.id));
     await ref.set({...(cur.exists?cur.data():{}),trips:[...old,...list.filter(t=>!ids.has(t.id))]})},
+  async savePlan(p){if(S.demo){S.planDoc=p;return}await S.db.doc('plan/main').set(p)},
+  async addDiag(x){x.createdAt=new Date().toISOString();if(S.demo){S.diags.push({...x,id:'g'+Math.random()});return}await S.db.collection('diagnostics').add(x)},
+  async delDiag(id){if(S.demo){S.diags=S.diags.filter(x=>x.id!==id);return}await S.db.doc('diagnostics/'+id).delete()},
   async delEnt(id){if(S.demo){S.ents=S.ents.filter(x=>x.id!==id);return}await S.db.doc('entretiens/'+id).delete()}
 };
 function loadDemo(){
@@ -316,6 +348,8 @@ function loadDemo(){
        S.trips.push({id:d+'-'+(k++),date:d,debut:fin(h1,0),fin:fin(h1,mn),km,de:'Domicile',vers:pl[0],path:way(H,pl[1])});
        S.trips.push({id:d+'-'+(k++),date:d,debut:fin(h2,0),fin:fin(h2,mn),km,de:pl[0],vers:'Domicile',path:way(pl[1],H)})};
      if(wd>0&&wd<6){if(rnd()<.8)go(PL[0],8,18);if(rnd()<.2)go(PL[2],19,20)}else{for(const pl of PL.slice(1))if(rnd()<pl[3]*2)go(pl,10+Math.floor(rnd()*4),15+Math.floor(rnd()*3))}}}
+  S.planDoc={source:'defaut',valideLe:iso(TODAY-60*DAY),items:defaultPlan(S.car).map(x=>x.k==='plaquettes'||x.k==='disques'?{...x,dernier:{date:'2021-03-15',km:61000}}:x.k==='distribution'?{...x,dernier:{date:'2019-06-01',km:0}}:x.k==='ct'?{...x,dernier:{date:iso(TODAY-700*DAY),km:kmAgo(92)-21000}}:x),huile:{viscosite:'0W-30',norme:'PSA B71 2312',capacite:'3,5'}};
+  S.diags=[{id:'g1',date:iso(TODAY-20*DAY),km:kmAgo(20),titre:'Bruit aigu en freinant le matin',symptome:'Bruit aigu en freinant le matin',echanges:[{q:'Quand est-ce que ça arrive ?',r:'En freinant'}],causes:[{cause:'Disques légèrement oxydés par l\'humidité',probabilite:'élevée',pourquoi:'Disparaît après quelques freinages.'}],urgence:'rouler',danger:[],resume:'Bruit aigu au freinage le matin, disparaît après quelques freinages.',mode:'exemple'}];
   S.status='ready';
 }
 async function init(){
@@ -324,14 +358,18 @@ async function init(){
   const timer=setTimeout(()=>{if(S.status==='loading'){S.status='error';render()}},10000);
   const db=await window.claude?.use?.('db');
   if(!db){clearTimeout(timer);S.status='nodb';render();return}
-  S.db=db;let got=0;const done=()=>{if(++got>=5&&S.status==='loading'){clearTimeout(timer);S.status='ready';render()}};
+  S.db=db;let got=0;const done=()=>{if(++got>=7&&S.status==='loading'){clearTimeout(timer);S.status='ready';render()}};
   db.doc('car/main').onSnapshot(sn=>{S.car=sn.exists?sn.data():null;if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
   db.collection('readings').onSnapshot(q=>{S.readings=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
   db.collection('trajets').onSnapshot(q=>{S.trips=q.docs.flatMap(d=>d.data().trips||[]);if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
   db.collection('entretiens').onSnapshot(q=>{S.ents=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.doc('plan/main').onSnapshot(sn=>{S.planDoc=sn.exists?sn.data():null;if(S.status==='ready'&&!['add','car','diag'].includes(S.tab)&&!S.draft)render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('diagnostics').onSnapshot(q=>{S.diags=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&S.tab==='history')render();done()},e=>{S.status='error';S.err=e.message;render()});
   db.collection('fuel').onSnapshot(q=>{S.fuel=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
 }
-window.claude?.use?.('sample').then(x=>{S.sample=x;if(S.tab==='add'&&S.status==='ready')render()});
+window.claude?.use?.('sample').then(x=>{S.sample=x;if(['add','maint','diag'].includes(S.tab)&&S.status==='ready'&&!S.dg)render()});
+window.claude?.use?.('dictation').then(d=>{if(d)wireDict(d)});
+window.claude?.use?.('downloads').then(d=>{S.downloads=d});
 
 /* ---------- vues ---------- */
 const carLine=c=>[[c.marque,c.modele].filter(Boolean).join(' '),c.annee,[c.moteur&&c.moteur.toLowerCase(),c.version].filter(Boolean).join(' '),c.couleurNom&&c.couleurNom.toLowerCase()].filter(Boolean).map(esc).join(' · ');
@@ -488,10 +526,12 @@ function viewHome(){
   const nst=(stats.match(/class="stat"/g)||[]).length;
   return`<section class="hero"><div class="wrap hero-grid"><div><p class="car">${carLine(S.car)}</p><h1>Carnet de voiture</h1>
   <div class="odo" aria-label="${fmt(last.km)} kilomètres">${digits}<b>km</b></div>
-  <p class="sub">Dernier relevé le ${fdate(last.date)} · ${esc(SRC[last.source]||last.source)}${(TODAY-toT(last.date))/DAY>=10?' · pensez à faire un relevé':''}</p></div>
+  <p class="sub">Dernier relevé le ${fdate(last.date)} · ${esc(SRC[last.source]||last.source)}${(TODAY-toT(last.date))/DAY>=10?' · pensez à faire un relevé':''}</p><button class="hlink" data-tab="car">Ma voiture ›</button></div>
   <div class="stage" id="stage" aria-label="Miniature 3D de la voiture"><span class="hint">Glissez pour tourner</span><span class="credit"></span></div></div></section>
   <section class="body"><div class="wrap">
   <div class="stats${nst===4?' four':''}">${stats}</div>
+  ${nextBlock()}
+  ${weekBlock()}
   ${periodBar()}
   ${costBlock()}
   ${f.ok?`<h2>Kilométrage · ${perRange().label}</h2><div class="fig" id="fig"></div>
@@ -543,9 +583,9 @@ function viewAdd(){
   if(m==='entretien')body=`<form id="ent">
    <div class="row2"><label>Date<input type="date" id="e-date" value="${today}" max="${today}"></label>
    <label>Km au compteur<input type="number" id="e-km" inputmode="numeric" step="1" min="0" placeholder="conseillé"></label></div>
-   <div class="row2"><label>Catégorie<select id="e-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+   <div class="row2"><label>Catégorie<select id="e-cat">${CATS.map(c=>`<option${S.prefill?.cat===c?' selected':''}>${c}</option>`).join('')}</select></label>
    <label>Prix (€)<input type="number" id="e-prix" inputmode="decimal" step="0.01" min="0" placeholder="ex. 89"></label></div>
-   <label>Intervention<input id="e-lib" placeholder="ex. Vidange et filtre à huile" required></label>
+   <label>Intervention<input id="e-lib" placeholder="ex. Vidange et filtre à huile" required value="${esc(S.prefill?.lib||'')}"></label>
    <label>Pièces, marques, références<textarea id="e-det" rows="2" placeholder="ex. Total Quartz 5W-30, 4,25 L · filtre Purflux L358"></textarea></label>
    <label>Lieu<input id="e-lieu" list="e-lieux" placeholder="Garage ou fait moi-même"><datalist id="e-lieux"><option value="Fait moi-même"><option value="Norauto"><option value="Feu Vert"><option value="Speedy"><option value="Midas"><option value="Garage Peugeot"></datalist></label>
    <div id="e-check"></div>
@@ -715,6 +755,7 @@ function drawMap(){
     if(RM){RP.el=RP.total-1}requestAnimationFrame(tick)});
   if(RP?.playing){RP.playing=false;play.click()}
 }
+const segH=ht=>`<div class="seg four"><button data-htab="km" aria-pressed="${ht==='km'}">Relevés</button><button data-htab="fuel" aria-pressed="${ht==='fuel'}">Pleins</button><button data-htab="ent" aria-pressed="${ht==='ent'}">Entretiens</button><button data-htab="diag" aria-pressed="${ht==='diag'}">Diagnostics</button></div>`;
 function viewHistory(){
   const rs=sorted().reverse(),cs=conso(),fu=[...S.fuel].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),ht=S.htab;
   const del=(id,label,attr)=>`<button class="del${S.armed===id?' arm':''}" ${attr}="${esc(id)}" aria-label="Supprimer ${label}">${S.armed===id?'Confirmer':'Suppr.'}</button>`;
@@ -724,12 +765,14 @@ function viewHistory(){
     return`<li><div><p>${fdate(f.date)}${f.station?' · '+esc(f.station):''}</p><p class="li-sub">${f2(f.litres)} L · ${f2(f.prix)} € · ${f2(f.prix/f.litres)} €/L${Number.isFinite(f.km)?' · '+fmt(f.km)+' km':''}${f.plein===false?' · partiel':''}${f.exemple?' · exemple':''}</p></div><span class="li-km">${c?f1(c)+' L/100':'–'}</span>${del(f.id,'le plein du '+fdate(f.date),'data-delfuel')}</li>`}).join('');
   const en=[...S.ents].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),etot=en.reduce((a,x)=>a+(x.prix||0),0);
   const eitems=en.map(x=>`<li><div><p>${fdate(x.date)} · ${esc(x.libelle)}</p><p class="li-sub">${esc(x.categorie||'')}${x.details?' · '+esc(x.details):''}${Number.isFinite(x.km)?' · '+fmt(x.km)+' km':''}${x.lieu?' · '+esc(x.lieu):''}${x.exemple?' · exemple':''}</p></div><span class="li-km">${x.prix!=null?f2(x.prix)+' €':'–'}</span>${del(x.id,'l\'entretien du '+fdate(x.date),'data-delent')}</li>`).join('');
+  if(ht==='diag'){const L=[...S.diags].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+    return hero('Historique',`${L.length} diagnostic${L.length>1?'s':''}`)+`<section class="body"><div class="wrap">${segH(ht)}
+    ${L.length?`<ul class="list">${L.map(d=>`<li><details class="dgd"><summary><p>${fdate(d.date)} · ${esc(d.titre)}</p><p class="li-sub">${d.causes?.[0]?esc(d.causes[0].cause):''}${Number.isFinite(d.km)?' · '+fmt(d.km)+' km':''} · toucher pour le résumé</p></summary><pre class="resume">${esc(d.resume||'')}</pre></details><span class="urg sm" style="background:${URG[d.urgence]?.[1]};color:${URG[d.urgence]?.[2]}">${URG[d.urgence]?.[0]||''}</span>${del(d.id,'le diagnostic du '+fdate(d.date),'data-deldiag')}</li>`).join('')}</ul>`:'<p class="empty">Aucun diagnostic. Lancez-en un depuis l\'onglet Diagnostic.</p>'}</div></section>`}
   const sub=ht==='ent'?`${en.length} intervention${en.length>1?'s':''} · ${eur(etot)} au total`:ht==='km'?`${rs.length} relevé${rs.length>1?'s':''} de kilométrage`:`${fu.length} plein${fu.length>1?'s':''}${cs.avg?' · moyenne '+f1(cs.avg)+' L/100 km':''}`;
   return hero('Historique',sub)+`<section class="body"><div class="wrap">
-  <div class="seg three"><button data-htab="km" aria-pressed="${ht==='km'}">Relevés</button><button data-htab="fuel" aria-pressed="${ht==='fuel'}">Pleins</button><button data-htab="ent" aria-pressed="${ht==='ent'}">Entretiens</button></div>
+  ${segH(ht)}
   ${ht==='ent'?(eitems?`<ul class="list">${eitems}</ul>`:'<p class="empty">Aucun entretien. Ajoutez-en un depuis l\'onglet Ajouter.</p>'):ht==='km'?(items?`<ul class="list">${items}</ul>`:'<p class="empty">Aucun relevé.</p>')
-   :(fitems?`<ul class="list">${fitems}</ul><p class="note" style="margin-top:12px">La consommation se calcule entre deux pleins complets dont les km sont connus.</p>`:'<p class="empty">Aucun plein. Ajoutez un ticket depuis l\'onglet Ajouter.</p>')}
-  <p class="note" style="margin-top:16px">Les diagnostics s'ajouteront ici dans une prochaine étape.</p></div></section>`;
+   :(fitems?`<ul class="list">${fitems}</ul><p class="note" style="margin-top:12px">La consommation se calcule entre deux pleins complets dont les km sont connus.</p>`:'<p class="empty">Aucun plein. Ajoutez un ticket depuis l\'onglet Ajouter.</p>')}</div></section>`;
 }
 function carForm(c,first){
   const inCat=!!CAT[c.marque],fuel=c.moteur||'Essence';
@@ -757,7 +800,7 @@ function carForm(c,first){
 }
 function viewSetup(){return hero('Bienvenue','Renseignez votre voiture pour commencer. Vous pourrez tout modifier ensuite.')+`<section class="body"><div class="wrap">${carForm({},true)}</div></section>`}
 function viewCar(){return hero('Ma voiture',carLine(S.car))+`<section class="body"><div class="wrap">${carForm(S.car,false)}
-  <p class="note" style="margin-top:20px">L'huile recommandée et les références de pièces s'ajouteront à cette fiche avec le plan d'entretien.</p></div></section>`}
+  <p class="note" style="margin-top:20px">${S.planDoc?.huile?.viscosite?`Huile recommandée : ${esc(S.planDoc.huile.viscosite)}${S.planDoc.huile.norme?' · '+esc(S.planDoc.huile.norme):''}${S.planDoc.huile.capacite?' · '+esc(S.planDoc.huile.capacite)+' L':''}. `:''}Plan d'entretien, huile et références : onglet <a href="#" data-tab="maint">Entretien</a>.</p></div></section>`}
 function viewMsg(t,p){return hero('Carnet de voiture','')+`<section class="body"><div class="wrap"><div class="empty"><h2>${t}</h2><p>${p}</p><p style="margin-top:12px"><a href="#demo" onclick="setTimeout(()=>location.reload())">Voir la démo avec des données d'exemple</a></p></div></div></section>`}
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen={};
@@ -796,13 +839,349 @@ function render(){
   nav.hidden=false;
   if(S.tab==='home'&&!S.readings.length)S.tab='add';
   nav.querySelectorAll('button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  app.innerHTML={home:viewHome,add:viewAdd,trips:viewTrips,history:viewHistory,car:viewCar}[S.tab]();
+  app.innerHTML={home:viewHome,add:viewAdd,trips:viewTrips,history:viewHistory,car:viewCar,maint:viewMaint,diag:viewDiag}[S.tab]();
+  if(S.tab==='add')S.prefill=null;
+  if(S.tab==='maint')bindDraft();
+  if(S.tab==='diag')bindDiag();
+  nav.querySelectorAll('button').forEach(b=>b.dataset.tab===(S.tab==='car'?'home':S.tab)&&b.setAttribute('aria-current','page'));
   if(S.tab==='trips')drawMap();
   if(S.tab==='home'){drawChart();mount3d($('#stage'),S.car)}
   if(S.tab==='add')bindAdd();
   if(S.tab==='car')bindCar(false);
   motion();
 }
+
+/* ---------- plan d'entretien ---------- */
+const PIECES={
+ vidange:{n:'Vidange et filtre à huile',re:/vidange|filtre à huile/i,cat:'Vidange'},
+ filtre_air:{n:'Filtre à air',re:/filtre à air/i,cat:'Filtres'},
+ habitacle:{n:'Filtre d\'habitacle',re:/habitacle|pollen/i,cat:'Filtres'},
+ carburant:{n:'Filtre à carburant',re:/filtre à (gazole|gasoil|carburant|essence)/i,cat:'Filtres'},
+ plaquettes:{n:'Plaquettes de frein',re:/plaquette/i,cat:'Freins'},
+ disques:{n:'Disques de frein',re:/disque/i,cat:'Freins'},
+ pneus:{n:'Pneus',re:/pneu/i,cat:'Pneus'},
+ distribution:{n:'Courroie de distribution',re:/distribution/i,cat:'Distribution'},
+ bougies:{n:'Bougies',re:/bougie/i,cat:'Autre'},
+ liq_frein:{n:'Liquide de frein',re:/liquide de frein/i,cat:'Freins'},
+ refroid:{n:'Liquide de refroidissement',re:/refroidissement/i,cat:'Autre'},
+ batterie:{n:'Batterie',re:/batterie/i,cat:'Batterie'},
+ ct:{n:'Contrôle technique',re:/contr[ôo]le technique/i,cat:'Contrôle technique'},
+ essuie:{n:'Balais d\'essuie-glace',re:/essuie/i,cat:'Essuie-glaces'},
+ clim:{n:'Recharge de climatisation',re:/clim/i,cat:'Autre'}
+};
+function defaultPlan(c){
+  const fu=c?.moteur||'Essence',el=fu==='Électrique',di=fu==='Diesel';
+  const L=[['vidange',di?20000:15000,12,'Selon le carnet : souvent 15 000 à 30 000 km ou 1 à 2 ans.'],['filtre_air',30000,24],['habitacle',15000,12],
+    ['carburant',di?40000:60000,di?24:48],['plaquettes',30000,0,'Variable selon la conduite : faire contrôler à chaque vidange.'],['disques',60000,0],['pneus',40000,72,'Témoins d\'usure à 1,6 mm, pneus de plus de 6 ans à surveiller.'],
+    ['distribution',di?180000:120000,120,'Intervalle très variable selon le moteur : vérifiez dans le carnet constructeur.'],['bougies',di?0:60000,di?0:48,di?'':'Moteur essence.'],['liq_frein',0,24],['refroid',0,60],['batterie',0,60,'Remplacer selon les tests.'],
+    ['ct',0,24,'Tous les 2 ans à partir des 4 ans de la voiture.'],['essuie',0,12],['clim',0,24]];
+  return L.filter(([k,km,mo])=>(km||mo)&&!(el&&['vidange','filtre_air','carburant','distribution','bougies'].includes(k))).map(([k,km,mois,note])=>({k,nom:PIECES[k].n,km:km||null,mois:mois||null,note:note||''}));
+}
+const cleanPlan=list=>(Array.isArray(list)?list:[]).map(x=>{const k=PIECES[x?.k]?x.k:'autre_'+String(x?.nom||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,24);const n=v=>{const y=Math.round(Number(v));return y>0&&y<1e6?y:null};
+  return{k,nom:String(x?.nom||PIECES[k]?.n||'Pièce').slice(0,60),km:n(x?.km),mois:n(x?.mois)&&Math.min(n(x.mois),240),note:String(x?.note||'').slice(0,160)}}).filter(x=>x.km||x.mois);
+function lastDone(it){
+  const re=PIECES[it.k]?.re||new RegExp(it.nom.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  const hit=S.ents.filter(e=>re.test(e.libelle||'')||(it.k==='ct'&&e.categorie==='Contrôle technique')).sort((a,b)=>a.date<b.date?1:-1)[0];
+  const man=it.dernier&&it.dernier.date?it.dernier:null;
+  if(hit&&(!man||hit.date>=man.date))return{date:hit.date,km:Number.isFinite(hit.km)?hit.km:Math.round(kmAt(toT(hit.date))),src:'carnet'};
+  if(man)return{date:man.date,km:Number.isFinite(man.km)?man.km:null,src:'saisi'};
+  if(it.k==='ct'&&S.car?.annee&&+S.car.annee+4>=new Date(TODAY).getUTCFullYear()){const y=+S.car.annee;return{date:`${y+2}-06-01`,km:null,src:'estime',first:true}}
+  return null;
+}
+function dueOf(it){
+  const last=lastDone(it),cur=sorted().at(-1)?.km??0,f=forecast(),rate=f.ok&&f.prob>0?f.prob:null;
+  if(!last)return{it,last:null,state:'inconnu'};
+  let dKm=null,tKm=null,dT=null;
+  if(it.km&&last.km!=null){dKm=last.km+it.km;if(rate)tKm=TODAY+Math.round((dKm-cur)/rate)*DAY}
+  if(it.mois&&last.date){const d=new Date(toT(last.date));dT=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+it.mois,d.getUTCDate())}
+  if(dKm==null&&dT==null)return{it,last,state:'inconnu'};
+  const ts=[tKm,dT].filter(x=>x!=null),t=ts.length?Math.min(...ts):null,restKm=dKm!=null?dKm-cur:null,restJ=t!=null?Math.round((t-TODAY)/DAY):null;
+  const state=(restKm!=null&&restKm<0)||(dT!=null&&dT<TODAY)?'retard':(restKm!=null&&restKm<1000)||(restJ!=null&&restJ<30)?'bientot':'ok';
+  return{it,last,dKm,dT,tKm,t,restKm,restJ,state,byKm:tKm!=null&&(dT==null||tKm<dT)};
+}
+const ST={retard:['En retard','var(--redbg)','var(--red)'],bientot:['Bientôt','var(--yelbg)','var(--ink)'],ok:['OK','var(--okbg)','var(--ok)'],inconnu:['À renseigner','var(--panel)','var(--mute)']};
+const chip=s=>`<span class="chipst" style="background:${ST[s][1]};color:${ST[s][2]}">${ST[s][0]}</span>`;
+const ORD={retard:0,bientot:1,ok:2,inconnu:3};
+const dues=()=>(S.planDoc?.items||[]).map(dueOf).sort((a,b)=>ORD[a.state]-ORD[b.state]||(a.t??9e15)-(b.t??9e15));
+function dueText(d){
+  if(d.state==='inconnu')return d.last?'Intervalle incomplet':'Dernier changement inconnu';
+  const p=[];
+  if(d.restKm!=null)p.push(d.restKm<0?`dépassé de ${fmt(-d.restKm)} km`:`dans ${fmt(d.restKm)} km`);
+  if(d.restJ!=null)p.push(d.restJ<0?`en retard de ${fmt(-d.restJ)} j`:d.byKm?`vers le ${fdate(d.t)}`:`avant le ${fdate(d.t)}`);
+  return p.join(' · ');
+}
+const kmMo=it=>[it.km&&fmt(it.km)+' km',it.mois&&(it.mois%12?it.mois+' mois':it.mois/12+' an'+(it.mois>12?'s':''))].filter(Boolean).join(' ou ');
+function viewMaint(){
+  const P=S.planDoc,c=S.car;
+  if(S.draft)return hero('Plan d\'entretien',carLine(c))+`<section class="body"><div class="wrap">${draftHtml()}</div></section>`;
+  if(!P?.items?.length)return hero('Entretien',carLine(c))+`<section class="body"><div class="wrap">
+   <div class="empty"><h2>Votre plan d'entretien</h2><p>Chaque pièce a un intervalle en km et en mois. Le carnet calcule l'échéance (la première atteinte), l'état et vous rappelle dans votre agenda.</p></div>
+   <div class="choices" style="margin-top:16px">
+    <button class="choice" data-act="plan-ai" ${S.sample?'':'disabled'}><b>Proposer avec Claude</b><span>${S.sample?`Plan adapté à votre ${esc([c.marque,c.modele].join(' '))} ${esc(c.version||c.moteur||'')}, à valider ligne par ligne.`:'Indisponible ici : ouvrez le carnet dans claude.ai.'}</span></button>
+    <button class="choice" data-act="plan-def"><b>Partir du plan type</b><span>Intervalles courants pour un moteur ${esc((c.moteur||'essence').toLowerCase())}, à corriger avec votre carnet.</span></button>
+   </div><div id="pl-msg"></div></div></section>`;
+  const D=dues(),n=s=>D.filter(d=>d.state===s).length,up=D.filter(d=>d.t!=null);
+  const H=P.huile||{};
+  return hero('Entretien',[n('retard')&&n('retard')+' en retard',n('bientot')&&n('bientot')+' bientôt',n('ok')&&n('ok')+' à jour',n('inconnu')&&n('inconnu')+' à renseigner'].filter(Boolean).join(' · '))+`<section class="body"><div class="wrap">
+   <ul class="list maint">${D.map(d=>`<li><div><p><b>${esc(d.it.nom)}</b> ${chip(d.state)}</p>
+     <p class="li-sub">${esc(dueText(d))}</p>
+     <p class="li-sub">Tous les ${esc(kmMo(d.it))}${d.last?` · dernier : ${d.last.first?'premier CT estimé ':''}${fdate(d.last.date)}${d.last.km!=null&&!d.last.first?', '+fmt(d.last.km)+' km':''}`:''}${d.it.note?' · '+esc(d.it.note):''}</p></div>
+     <div class="mact">${d.t!=null?`<button class="del" data-ics="${esc(d.it.k)}" aria-label="Ajouter ${esc(d.it.nom)} à l'agenda">Agenda</button>`:''}<button class="del" data-fait="${esc(d.it.k)}" aria-label="Marquer ${esc(d.it.nom)} comme fait">Fait</button></div></li>`).join('')}</ul>
+   <div id="ics-out"></div>
+   ${up.length?`<button class="btn" data-ics="*" style="width:100%;margin-top:16px">Tout ajouter à l'agenda (${up.length})</button>`:''}
+   <p class="note" style="margin-top:8px">Un fichier .ics par entretien, avec un rappel 7 jours avant. La date tient compte de votre rythme de ${forecast().ok?fmt(forecast().prob)+' km par jour':'roulage (estimé dès 2 semaines de relevés)'}. États : bientôt = moins de 1 000 km ou 30 jours.</p>
+   <section class="sum" style="margin-top:20px"><b>Huile et références</b>
+    <p>${H.viscosite||H.norme?`Huile ${esc(H.viscosite||'')}${H.norme?' · norme '+esc(H.norme):''}${H.capacite?' · '+esc(H.capacite)+' L avec filtre':''}`:'Huile recommandée non renseignée.'}</p>
+    ${refsHtml()}
+    <p class="note">À vérifier avec le carnet constructeur. Le carnet vous prévient si une vidange saisie ne mentionne pas cette norme.</p></section>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" data-act="plan-edit">Modifier le plan</button><button class="btn ghost" data-tab="car">Ma voiture</button></div>
+   <p class="note" style="margin-top:12px">Plan validé le ${fdate(P.valideLe||iso(TODAY))}${P.source==='claude'?', proposé par Claude':''}. Les conseils restent généraux : le carnet constructeur et le garagiste priment.</p>
+  </div></section>`;
+}
+function refsHtml(){
+  const seen=new Set(),rows=[];
+  for(const e of[...S.ents].sort((a,b)=>a.date<b.date?1:-1)){if(!e.details||seen.has(e.categorie))continue;seen.add(e.categorie);rows.push(`<li><span>${esc(e.categorie)}</span><span class="li-sub">${esc(e.details)}</span></li>`)}
+  return rows.length?`<ul class="refs">${rows.slice(0,6).join('')}</ul>`:'';
+}
+function draftHtml(){
+  const D=S.draft,H=D.huile||{},nOk=D.items.filter(x=>x.ok).length;
+  return`<form id="draft"><p class="note">${D.source==='claude'?'Proposé par Claude pour votre voiture.':'Plan type.'} Cochez chaque ligne après l'avoir comparée à votre carnet d'entretien et corrigez les intervalles. Seules les lignes cochées sont enregistrées.</p>
+   ${D.items.map((x,i)=>{const L=lastDone({...x,dernier:null});return`<fieldset class="dr-row${x.ok?' on':''}"><label class="check"><input type="checkbox" data-di="${i}" data-f="ok"${x.ok?' checked':''}> <b>${esc(x.nom)}</b></label>
+    <div class="row2"><label>Tous les … km<input type="number" inputmode="numeric" min="0" step="500" data-di="${i}" data-f="km" value="${x.km??''}" placeholder="aucun"></label>
+    <label>ou tous les … mois<input type="number" inputmode="numeric" min="0" step="1" data-di="${i}" data-f="mois" value="${x.mois??''}" placeholder="aucun"></label></div>
+    ${L&&L.src==='carnet'?`<p class="li-sub">Dernier changement trouvé dans vos entretiens : ${fdate(L.date)}${L.km!=null?', '+fmt(L.km)+' km':''}.</p>`:`<div class="row2"><label>Dernier changement (date)<input type="date" max="${iso(TODAY)}" data-di="${i}" data-f="ddate" value="${esc(x.dernier?.date||'')}"></label><label>à … km<input type="number" inputmode="numeric" min="0" data-di="${i}" data-f="dkm" value="${x.dernier?.km??''}" placeholder="si connu"></label></div>`}
+    ${x.note?`<p class="li-sub">${esc(x.note)}</p>`:''}</fieldset>`}).join('')}
+   <fieldset class="dr-row on"><legend>Huile recommandée</legend><div class="row3"><label>Viscosité<input id="h-visc" value="${esc(H.viscosite||'')}" placeholder="ex. 5W-30"></label><label>Norme<input id="h-norme" value="${esc(H.norme||'')}" placeholder="ex. PSA B71 2290"></label><label>Capacité (L)<input id="h-cap" value="${esc(H.capacite||'')}" placeholder="ex. 3,75"></label></div></fieldset>
+   <div id="dr-msg"></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="dr-save">Enregistrer ${nOk} ligne${nOk>1?'s':''} validée${nOk>1?'s':''}</button><button type="button" class="btn ghost" data-act="dr-all">Tout cocher</button><button type="button" class="btn ghost" data-act="dr-cancel">Annuler</button></div></form>`;
+}
+function bindDraft(){
+  const f=$('#draft');if(!f)return;
+  f.addEventListener('input',e=>{const el=e.target,i=el.dataset.di;if(i==null)return;const x=S.draft.items[+i],v=el.value;
+    if(el.dataset.f==='ok'){x.ok=el.checked;el.closest('.dr-row').classList.toggle('on',el.checked);const n=S.draft.items.filter(y=>y.ok).length;$('#dr-save').textContent=`Enregistrer ${n} ligne${n>1?'s':''} validée${n>1?'s':''}`}
+    else if(el.dataset.f==='km'||el.dataset.f==='mois')x[el.dataset.f]=v===''?null:Math.max(0,Math.round(+v))||null;
+    else if(el.dataset.f==='ddate')(x.dernier??={}).date=v;else if(el.dataset.f==='dkm')(x.dernier??={}).km=v===''?null:Math.round(+v)});
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const items=S.draft.items.filter(x=>x.ok&&(x.km||x.mois)).map(({ok,...x})=>{if(!x.dernier?.date)delete x.dernier;else if(x.dernier.km==null)delete x.dernier.km;return x});
+    const msg=$('#dr-msg');if(!items.length){msg.innerHTML='<p class="msg err">Cochez au moins une ligne avec un intervalle.</p>';return}
+    const huile={viscosite:$('#h-visc').value.trim(),norme:$('#h-norme').value.trim(),capacite:$('#h-cap').value.trim()};
+    try{await store.savePlan({items,huile,source:S.draft.source,valideLe:iso(TODAY)});S.draft=null;render();scrollTo(0,0)}
+    catch(err){msg.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`}});
+}
+async function proposePlan(btn){
+  const c=S.car,msg=$('#pl-msg');btn.disabled=true;msg.innerHTML='<p class="msg warn">Claude prépare le plan de votre voiture…</p>';
+  try{
+    const r=await S.sample.json(`Tu es un conseiller d'entretien automobile en France. Voiture : ${[c.marque,c.modele,c.annee,c.moteur,c.version].filter(Boolean).join(' ')}, ${fmt(sorted().at(-1)?.km||0)} km. Propose le plan d'entretien constructeur de CE modèle et moteur (préconisations du carnet constructeur, en restant prudent). Clés possibles : ${Object.keys(PIECES).join(', ')} (n'inclus que celles qui s'appliquent à ce moteur ; pour un diesel, "bougies" = bougies de préchauffage seulement si pertinent). Réponds uniquement en JSON : {"items":[{"k":"clé","nom":"nom court en français","km":entier ou null,"mois":entier ou null,"note":"précision courte, ex. moteur concerné ou à vérifier"}],"huile":{"viscosite":"ex. 5W-30","norme":"norme constructeur","capacite":"litres avec filtre"},"remarque":"une phrase"}`,{modelTier:'default'});
+    const items=cleanPlan(r?.items);if(!items.length)throw{code:'empty'};
+    const H=r?.huile||{};S.draft={source:'claude',items:items.map(x=>({...x,ok:false})),huile:{viscosite:String(H.viscosite||'').slice(0,20),norme:String(H.norme||'').slice(0,60),capacite:String(H.capacite||'').slice(0,10)}};render();
+  }catch(err){btn.disabled=false;msg.innerHTML=`<p class="msg err">${err.code==='not_granted'?'Claude n\'a pas été autorisé.':err.code==='rate_limited'?'Trop de demandes, réessayez dans un moment.':'La proposition n\'a pas abouti.'} Vous pouvez partir du plan type.</p>`}
+}
+/* agenda .ics */
+const icsTxt=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{const o=[];let s=l;while(s.length>60){o.push(s.slice(0,60));s=' '+s.slice(60)}o.push(s);return o.join('\r\n')};
+function buildIcs(list){
+  const ymd=t=>iso(t).replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),car=[S.car?.marque,S.car?.modele].filter(Boolean).join(' ');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Carnet de voiture//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  for(const d of list){const late=d.t<TODAY+DAY,t=late?TODAY+DAY:d.t;
+    L.push('BEGIN:VEVENT',`UID:${d.it.k}-${ymd(t)}@carnet-de-voiture`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${ymd(t)}`,`DTEND;VALUE=DATE:${ymd(t+DAY)}`,
+      fold('SUMMARY:'+icsTxt(`${d.it.nom}${car?' · '+car:''}${late?' (en retard)':''}`)),
+      fold('DESCRIPTION:'+icsTxt(`${dueText(d)}. Intervalle : tous les ${kmMo(d.it)}.${d.dKm?` Échéance km : ${fmt(d.dKm)} km.`:''} Rappel du Carnet de voiture.`)),
+      'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+icsTxt(d.it.nom)),late?'TRIGGER:PT9H':'TRIGGER:-P7D','END:VALARM','END:VEVENT');}
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
+}
+const gcal=d=>{const t=d.t<TODAY+DAY?TODAY+DAY:d.t,ymd=x=>iso(x).replace(/-/g,'');return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:d.it.nom+' · '+[S.car?.marque,S.car?.modele].filter(Boolean).join(' '),dates:ymd(t)+'/'+ymd(t+DAY),details:dueText(d)+'. Tous les '+kmMo(d.it)+'.'})};
+async function saveFile(filename,data,out){
+  const dl=S.downloads;
+  if(dl){try{await dl.save({filename,data});out&&(out.innerHTML=`<p class="msg ok">${esc(filename)} enregistré. Ouvrez-le pour l'ajouter à votre agenda ou le partager.</p>`);return true}
+    catch(err){if(err?.code==='declined'){out&&(out.innerHTML='<p class="msg warn">Téléchargement annulé.</p>');return false}if(err?.code==='rate_limited'){out&&(out.innerHTML='<p class="msg warn">Une demande est déjà ouverte, réessayez dans un instant.</p>');return false}}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar':'text/plain'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return'link'}catch{return false}
+}
+async function exportIcs(key){
+  const D=dues().filter(d=>d.t!=null),list=key==='*'?D:D.filter(d=>d.it.k===key),out=$('#ics-out');if(!list.length)return;
+  const name=key==='*'?'entretiens-voiture.ics':`entretien-${key.replace(/_/g,'-')}.ics`;
+  const r=await saveFile(name,buildIcs(list),out);
+  if(r!==true&&out&&!/annulé|déjà/.test(out.textContent))out.innerHTML=`<div class="msg warn">Si aucun fichier ne s'ouvre, ajoutez ${list.length>1?'les rappels':'le rappel'} directement à Google Agenda :<ul class="glinks">${list.map(d=>`<li><a href="${esc(gcal(d))}" target="_blank" rel="noopener">${esc(d.it.nom)} · ${fdate(d.t<TODAY+DAY?TODAY+DAY:d.t)}</a></li>`).join('')}</ul></div>`;
+  out?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function nextBlock(){
+  if(!S.planDoc?.items?.length)return`<button class="nextc" data-tab="maint"><span class="lab">Prochain entretien</span><b>Créer votre plan d'entretien</b><span class="li-sub">Vidange, filtres, freins, CT… avec rappels dans l'agenda.</span></button>`;
+  const d=dues().find(x=>x.state!=='inconnu');if(!d)return'';
+  return`<button class="nextc st-${d.state}" data-tab="maint"><span class="lab">Prochain entretien ${chip(d.state)}</span><b>${esc(d.it.nom)}</b><span class="li-sub">${esc(dueText(d))}</span></button>`;
+}
+
+/* ---------- résumé hebdomadaire ---------- */
+function weekly(){
+  const wd=(new Date(TODAY).getUTCDay()+6)%7,mon=TODAY-wd*DAY,from=mon-7*DAY,to=mon,rs=sorted(),last=rs.at(-1),tL=last?toT(last.date):0;
+  const km=tL>from?Math.max(0,kmAt(Math.min(to,tL))-kmAt(from)):0,part=tL<to-DAY&&tL>from;
+  const f=forecast(),y=new Date(TODAY).getUTCFullYear(),yE=Date.UTC(y+1,0,1);
+  const L=[];L.push({k:'km',t:`${fmt(km)} km du ${fdate(from).replace(/ \d{4}$/,'')} au ${fdate(to-DAY)}${part?' (relevés jusqu\'au '+fdate(last.date).replace(/ \d{4}$/,'')+')':''}`});
+  if(f.ok)L.push({k:'prev',t:`Prévision ${y} : ≈ ${fmt(f.proj(f.prob,yE)-kmAt(Date.UTC(y,0,1)))} km (entre ${fmt(f.proj(f.low,yE)-kmAt(Date.UTC(y,0,1)))} et ${fmt(f.proj(f.high,yE)-kmAt(Date.UTC(y,0,1)))}), rythme ${fmt(f.prob)} km/j`});
+  const D=dues(),hot=D.filter(d=>d.state==='retard'||d.state==='bientot');
+  if(hot.length)hot.slice(0,4).forEach(d=>L.push({k:d.state,t:`${d.it.nom} : ${dueText(d)}`}));
+  else{const n=D.find(d=>d.t!=null);L.push({k:'ok',t:n?`Prochain entretien : ${n.it.nom}, ${dueText(n)}`:S.planDoc?'Aucun entretien à prévoir':'Plan d\'entretien à créer'})}
+  const age=last?Math.round((TODAY-tL)/DAY):null;
+  if(age!=null&&age>=10)L.push({k:'releve',t:`Aucun relevé depuis ${age} jours : prenez le compteur en photo.`});
+  const dg=[...S.diags].sort((a,b)=>a.date<b.date?1:-1)[0];if(dg&&toT(dg.date)>=from&&dg.urgence!=='rouler')L.push({k:'diag',t:`Diagnostic en cours : ${dg.titre} (${URG[dg.urgence]?.[0]||''})`});
+  return{titre:`Semaine du ${fdate(from).replace(/ \d{4}$/,'')} au ${fdate(to-DAY)}`,lignes:L};
+}
+const wkText=W=>`Carnet de voiture · ${W.titre}\n`+W.lignes.map(l=>'• '+l.t).join('\n');
+function weekBlock(){
+  const W=weekly(),ic={km:'🛣',prev:'📈',retard:'⛔',bientot:'⚠️',ok:'✅',releve:'📷',diag:'🩺'};
+  return`<section class="week"><div class="wk-h"><h2>Résumé de la semaine</h2><span class="li-sub">envoyé le lundi matin</span></div>
+   <p class="li-sub">${esc(W.titre)}</p><ul class="wk">${W.lignes.map(l=>`<li class="wk-${l.k}"><span aria-hidden="true">${ic[l.k]||'•'}</span><span>${esc(l.t)}</span></li>`).join('')}</ul>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="del" data-act="wk-copy">Copier</button><button class="del" data-act="wk-dl">Télécharger</button></div><div id="wk-out"></div></section>`;
+}
+
+/* ---------- diagnostic guidé ---------- */
+const URG={rouler:['Rouler normalement','var(--okbg)','var(--ok)'],bientot:['Consulter bientôt','var(--yelbg)','var(--ink)'],stop:['Ne pas rouler','var(--redbg)','var(--red)']};
+const URK={rouler:0,bientot:1,stop:2};
+const DANGER=[
+ ['Freinage défaillant',/ne freine (plus|pas|mal)|freine (plus|mal)|pédale[^.!?]{0,20}(molle|spongieuse|plancher|s'enfonce|descend|dure)|frein[^.!?]{0,40}(lâch|défaill|ne répond|au plancher)|frein à main[^.!?]{0,20}(ne tient|lâch)|liquide de frein[^.!?]{0,25}(fuite|vide|bas)|fuite[^.!?]{0,25}liquide de frein|voyant[^.!?]{0,20}frein/i],
+ ['Direction anormale',/direction[^.!?]{0,30}(dure|bloqu|lâch|ne répond|du jeu|flotte)|volant[^.!?]{0,30}(bloqu|très dur|ne tourne|du jeu)/i],
+ ['Fumée ou feu',/fum[ée]e|flamme|\bfeu\b|incendie|odeur de (brûlé|plastique brûlé)|ça brûle|étincelle/i],
+ ['Voyant huile',/voyant[^.!?]{0,30}(huile|burette)|(huile|burette)[^.!?]{0,30}voyant|pression d'huile|manque d'huile/i],
+ ['Surchauffe moteur',/(température|temp|aiguille)[^.!?]{0,40}(rouge|max|monte|élev|haute)|surchauff|moteur (chauffe|bout)|vapeur|voyant[^.!?]{0,30}(température|refroidissement)|liquide de refroidissement[^.!?]{0,20}(bout|fuite|vide)/i],
+ ['Odeur ou fuite de carburant',/(odeur|fuite|goutte)[^.!?]{0,25}(essence|carburant|gazole|gasoil|diesel)|(essence|carburant|gazole|gasoil)[^.!?]{0,20}(fuit|coule)/i],
+ ['Voyant rouge',/voyant[^.!?]{0,25}rouge|rouge[^.!?]{0,15}voyant|voyant stop|\bstop\b[^.!?]{0,15}(allumé|rouge)/i],
+ ['Roue ou pneu',/roue[^.!?]{0,25}(desserr|se détache|bouge|voil)|pneu[^.!?]{0,25}(éclat|crev|à plat|hernie|déchir)|crevaison/i]
+];
+const NEG=/\b(pas|aucune?|sans|jamais|ni|non plus)\b[^.,;!?]{0,28}/gi;
+function guard(txt){const raw=String(txt||''),s=raw.replace(NEG,' ');return DANGER.filter(([,re])=>{const m=raw.match(re);return m&&(re.test(s)||/\b(pas|plus|mal)\b/i.test(m[0]))}).map(([n])=>n)}
+const KB=[
+ {re:/frein/,and:/grinc|couin|criss|sifflement|bruit|frott/,c:'Plaquettes usées (témoin d\'usure qui frotte)',p:'Bruit aigu au freinage, typique de plaquettes en fin de vie.',u:'bientot',ki:'plaquettes'},
+ {re:/frein/,and:/vibr|trembl|volant|pédale qui vibre|à-coup/,c:'Disques de frein voilés ou usés',p:'Vibrations au freinage transmises au volant ou à la pédale.',u:'bientot',ki:'disques'},
+ {re:/tourn|braqu|virage|manœuvr/,and:/claqu|cliquet|craqu/,c:'Cardan ou soufflet de cardan',p:'Claquement en braquant, souvent un cardan usé.',u:'bientot'},
+ {re:/grond|ronfl|bourdon|ronron/,c:'Roulement de roue',p:'Bruit sourd qui augmente avec la vitesse.',u:'bientot'},
+ {re:/vibr|trembl|shimmy/,and:/vitesse|autoroute|\d{2,3} ?km/,c:'Équilibrage ou géométrie des roues',p:'Vibrations à une vitesse précise, souvent un équilibrage.',u:'bientot'},
+ {re:/sifflement|siffle/,and:/accél|turbo|monte/,c:'Turbo ou durite de suralimentation',p:'Sifflement à l\'accélération, fuite d\'air possible.',u:'bientot'},
+ {re:/(démarr|démarre)[^.]{0,20}(mal|pas|difficile)|froid/,and:/démarr|cale|tousse|ralenti/,c:'Préchauffage ou batterie faible',p:'Démarrage difficile à froid, typique des bougies de préchauffage sur diesel ou d\'une batterie fatiguée.',u:'bientot',ki:'batterie'},
+ {re:/batterie|clic|ne démarre|tableau (de bord )?s'éteint|lumière faible/,c:'Batterie ou alternateur',p:'Signes d\'une charge électrique insuffisante.',u:'bientot',ki:'batterie'},
+ {re:/voyant/,and:/orange|moteur|antipollution|jaune|préchauffage clignot/,c:'Défaut moteur ou antipollution (FAP, vanne EGR, capteur)',p:'Voyant orange : un code défaut est enregistré, une lecture à la valise le précise.',u:'bientot'},
+ {re:/perte de puissance|mode dégradé|n'accélère|à-coups|broute/,c:'Mode dégradé (FAP encrassé, EGR, injecteurs)',p:'Perte de puissance, souvent liée à l\'antipollution sur diesel.',u:'bientot'},
+ {re:/essuie|balai/,c:'Balais d\'essuie-glace usés',p:'Traces ou bruit sur le pare-brise.',u:'rouler',ki:'essuie'},
+ {re:/clim|ventil|buée/,c:'Climatisation ou filtre d\'habitacle',p:'Air faible ou odeur, souvent le filtre d\'habitacle ou le gaz de clim.',u:'rouler',ki:'habitacle'},
+ {re:/tire (à|a) (droite|gauche)|tire d'un côté/,c:'Pression des pneus ou parallélisme',p:'Une voiture qui tire d\'un côté : pression inégale ou géométrie.',u:'bientot'},
+ {re:/bruit/,and:/dos d'âne|bosse|suspension|amortiss|cogn/,c:'Silentblocs, biellettes ou amortisseurs',p:'Bruit sur les bosses, pièces de suspension usées.',u:'bientot'}
+];
+const QS=[['Quand est-ce que ça arrive ?',['À froid','En freinant','En accélérant','À haute vitesse','En tournant','Tout le temps']],
+ ['Entendez-vous un bruit ?',['Grincement aigu','Claquement','Sifflement','Grondement sourd','Aucun bruit']],
+ ['Une odeur ou de la fumée ?',['Aucune','Odeur de brûlé','Odeur de carburant','Fumée']],
+ ['Un voyant est-il allumé ?',['Aucun','Orange (moteur)','Voyant rouge (huile, température, frein)']],
+ ['Depuis quand ?',['Aujourd\'hui','Quelques jours','Plusieurs semaines']]];
+function offlineStep(dg){
+  const txt=[dg.symptome,...dg.turns.map(t=>t.r||'')].join(' . ').toLowerCase().replace(NEG,' ');
+  const sc=KB.map(k=>({k,s:(k.re.test(txt)?1:0)+(k.and?(k.and.test(txt)?1:0):k.re.test(txt)?.5:0)})).filter(x=>x.s>=1.5||(!x.k.and&&x.s>=1)).sort((a,b)=>b.s-a.s).slice(0,3);
+  const prob=['élevée','moyenne','faible'];
+  const causes=sc.map((x,i)=>{let p=x.k.p;if(x.k.ki){const l=lastDone({k:x.k.ki,nom:PIECES[x.k.ki].n});if(l)p+=` Dernier changement : ${fdate(l.date)}.`}return{cause:x.k.c,probabilite:prob[i],pourquoi:p}});
+  const DC={'Voyant huile':['Manque d\'huile ou perte de pression d\'huile','Rouler sans pression d\'huile détruit le moteur en quelques minutes.'],'Surchauffe moteur':['Manque de liquide de refroidissement, pompe à eau ou thermostat','Une surchauffe peut endommager le joint de culasse.'],'Freinage défaillant':['Fuite de liquide de frein ou défaut du circuit de freinage','Le freinage peut lâcher complètement.'],'Fumée ou feu':['Fuite d\'huile ou de liquide sur une pièce chaude, court-circuit','Risque d\'incendie.'],'Odeur ou fuite de carburant':['Fuite sur le circuit de carburant','Risque d\'incendie.'],'Direction anormale':['Défaut de direction assistée ou de rotule','Perte de contrôle possible.'],'Roue ou pneu':['Pneu endommagé ou roue mal serrée','Risque d\'éclatement ou de perte de roue.'],'Voyant rouge':['Défaut grave signalé par la voiture','Un voyant rouge impose de s\'arrêter.']};
+  const dz=[...new Set([...dg.danger,...guard([dg.symptome,...dg.turns.map(t=>t.r)].join('. '))])];
+  dz.filter(n=>DC[n]).slice(0,2).forEach((n,i)=>causes.splice(i,0,{cause:DC[n][0],probabilite:'élevée',pourquoi:DC[n][1]}));causes.splice(3);
+  if(causes.length===1)causes.push({cause:'Autre cause à confirmer à l\'essai',probabilite:'faible',pourquoi:'Un garagiste pourra lire les codes défaut et essayer la voiture.'});
+  if(!causes.length)causes.push({cause:'Cause à préciser',probabilite:'moyenne',pourquoi:'Les réponses ne suffisent pas pour orienter : un garagiste pourra lire les codes défaut et essayer la voiture.'});
+  const u=sc.reduce((m,x)=>URK[x.k.u]>URK[m]?x.k.u:m,'rouler');
+  const n=dg.turns.length;const q=QS[n];
+  return{question:q?q[0]:null,choix:q?q[1]:[],causes,urgence:causes[0].cause==='Cause à préciser'?'bientot':u,raison:'',fini:!q};
+}
+function diagCtx(){
+  const c=S.car,last=sorted().at(-1);
+  const ents=[...S.ents].sort((a,b)=>a.date<b.date?1:-1).slice(0,8).map(e=>`${e.date} ${e.libelle}${Number.isFinite(e.km)?' à '+e.km+' km':''}`).join(' ; ');
+  const pl=dues().filter(d=>d.state!=='ok').slice(0,5).map(d=>`${d.it.nom} ${ST[d.state][0].toLowerCase()}`).join(' ; ');
+  return`Voiture : ${[c.marque,c.modele,c.annee,c.moteur,c.version].filter(Boolean).join(' ')}, ${fmt(last?.km||0)} km. Derniers entretiens : ${ents||'aucun'}. Échéances : ${pl||'à jour ou inconnues'}.`;
+}
+async function aiStep(dg){
+  const hist=dg.turns.map((t,i)=>`Q${i+1} : ${t.q}\nR${i+1} : ${t.r}`).join('\n');
+  const prompt=`Tu aides un conducteur français à pré-diagnostiquer une panne, comme un mécanicien prudent. ${diagCtx()}
+Règles : une seule question courte à la fois (quand ça arrive, bruit, odeur, voyant, fumée, depuis quand…), en tenant compte du modèle, des km et de l'historique. Donne 2 ou 3 causes probables classées. Urgence : "rouler" (rouler normalement), "bientot" (consulter bientôt), "stop" (ne pas rouler). Mets "stop" pour tout signe de danger : freins, direction, fumée, voyant huile ou température rouge, odeur d'essence, surchauffe, roue. Ne conseille JAMAIS de réparation ou de manipulation dangereuse (sous la voiture, bouchon de radiateur chaud, freins, circuit de carburant, airbag, haute tension) : au plus des contrôles visuels sans risque, moteur arrêté et froid. Termine ("fini": true) après 4 à 6 questions ou dès que c'est clair.
+Symptôme décrit : ${dg.symptome}${dg.voyant?`\nPhoto d'un voyant jointe.`:''}
+${hist?'Échanges :\n'+hist:''}
+Réponds uniquement en JSON : {"question":"prochaine question ou null si fini","choix":["2 à 5 réponses courtes"],"causes":[{"cause":"","probabilite":"élevée|moyenne|faible","pourquoi":"une phrase"}],"urgence":"rouler|bientot|stop","raison":"une phrase sur l'urgence","fini":false}`;
+  const opt={modelTier:'default'};if(dg.voyant&&!dg.turns.length)opt.images=[dg.voyant];
+  const r=await S.sample.json(prompt,opt);
+  const urg=URG[r?.urgence]?r.urgence:'bientot';
+  return{question:r?.fini?null:String(r?.question||'').slice(0,200)||null,choix:(Array.isArray(r?.choix)?r.choix:[]).slice(0,5).map(x=>String(x).slice(0,40)),
+    causes:(Array.isArray(r?.causes)?r.causes:[]).slice(0,3).map(x=>({cause:String(x?.cause||'').slice(0,90),probabilite:String(x?.probabilite||'').slice(0,10),pourquoi:String(x?.pourquoi||'').slice(0,220)})).filter(x=>x.cause),
+    urgence:urg,raison:String(r?.raison||'').slice(0,220),fini:!!r?.fini||!r?.question};
+}
+async function diagStep(){
+  const dg=S.dg;dg.busy=true;dg.err=null;renderDiag();
+  let res;try{res=dg.offline||!S.sample?offlineStep(dg):await aiStep(dg)}
+  catch(err){if(err?.code==='not_granted'){dg.offline=true;res=offlineStep(dg)}else{dg.busy=false;dg.err=err?.code==='rate_limited'?'Trop de demandes, réessayez dans un moment.':'Claude n\'a pas répondu. Réessayez.';renderDiag();return}}
+  const danger=[...new Set([...dg.danger,...guard([dg.symptome,...dg.turns.map(t=>t.r)].join('. '))])];
+  dg.danger=danger;dg.busy=false;dg.causes=res.causes.length?res.causes:dg.causes;
+  dg.urgence=danger.length?'stop':res.urgence;dg.raison=danger.length?`Signe de danger : ${danger.join(', ').toLowerCase()}.`:res.raison;
+  if(res.fini||dg.turns.length>=8){dg.q=null;await finishDiag()}else{dg.q={q:res.question,choix:res.choix}}
+  renderDiag();
+}
+function diagSummary(dg){
+  const c=S.car,last=sorted().at(-1);
+  return[`Pré-diagnostic · ${fdate(dg.date)}`,`${[c.marque,c.modele,c.annee,c.version||c.moteur].filter(Boolean).join(' ')} · ${fmt(last?.km||0)} km`,'',`Symptôme : ${dg.symptome}`,
+   ...dg.turns.map(t=>`- ${t.q} ${t.r}`),'',`Pistes : `+dg.causes.map((x,i)=>`${i+1}. ${x.cause}${x.probabilite?' ('+x.probabilite+')':''}`).join(' ; '),
+   `Urgence : ${URG[dg.urgence][0]}${dg.raison?' · '+dg.raison:''}`,'','Ce pré-diagnostic oriente, il ne remplace pas l\'avis d\'un mécanicien.'].join('\n');
+}
+async function finishDiag(){
+  const dg=S.dg;dg.fini=true;if(!dg.causes.length){const o=offlineStep(dg);dg.causes=o.causes;dg.urgence=dg.urgence||o.urgence}dg.urgence=dg.danger.length?'stop':dg.urgence||'bientot';dg.resume=diagSummary(dg);
+  const doc={date:dg.date,km:sorted().at(-1)?.km??null,titre:dg.symptome.slice(0,70),symptome:dg.symptome,echanges:dg.turns.map(t=>({q:t.q,r:t.r})),causes:dg.causes,urgence:dg.urgence,danger:dg.danger,resume:dg.resume,mode:dg.offline||!S.sample?'hors-ligne':'claude'};
+  try{await store.addDiag(doc);dg.saved=true}catch(err){dg.saveErr=err.message||err.code}
+}
+function dangerHtml(dg){
+  if(!dg.danger.length)return'';const A=S.car?.assurance;
+  return`<div class="danger" role="alert"><b>Arrêtez-vous dès que possible, en sécurité</b>
+   <p>${esc(dg.danger.join(' · '))} : ne continuez pas à rouler.</p>
+   <ol><li>Garez-vous hors de la circulation, allumez les feux de détresse, mettez le gilet et sortez côté trottoir.</li><li>Coupez le moteur. N'ouvrez pas le capot si ça fume ou si ça sent l'essence.</li><li>Appelez une dépanneuse : l'assistance de votre assurance${A?.assureur?` (${esc(A.assureur)})`:''}, numéro sur la carte verte. Sur autoroute, utilisez une borne orange.</li><li>En cas de feu ou de danger : <a href="tel:112">112</a> (pompiers <a href="tel:18">18</a>).</li></ol></div>`;
+}
+function viewDiag(){return hero('Diagnostic','Décrivez le problème, Claude pose une question à la fois.')+`<section class="body"><div class="wrap" id="dg">${diagHtml()}</div></section>`}
+function diagHtml(){
+  const dg=S.dg,mic=S.dict?`<button type="button" class="mic${S.listening?' on':''}" data-act="mic" aria-label="${S.listening?'Arrêter la dictée':'Dicter à la voix'}" aria-pressed="${!!S.listening}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>${S.listening?'Écoute…':'Voix'}</button>`:'';
+  const foot='<p class="note" style="margin-top:16px">Le diagnostic oriente mais ne remplace pas un mécanicien. Le carnet ne conseille jamais de réparation dangereuse.</p>';
+  if(!dg){return`<form id="dg-start"><label>Que se passe-t-il ?<textarea id="dg-in" rows="3" placeholder="ex. Ça grince quand je freine, surtout le matin"></textarea></label>
+   <div class="dg-tools">${mic}${S.sample?`<label class="del pick">Photo d'un voyant<input type="file" id="dg-ph" accept="image/*" capture="environment" hidden></label>`:''}</div>
+   <img class="thumb" id="dg-th" alt="Photo du voyant" hidden>
+   <div class="chips">${['Bruit en freinant','Voyant moteur orange','Démarre mal à froid','Vibrations sur autoroute','Voyant huile rouge'].map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+   <div id="dg-warn"></div><button class="btn">Commencer le diagnostic</button>
+   ${S.sample?'':'<p class="note">Mode simplifié : questions et pistes types, sans Claude.</p>'}</form>${foot}${diagList()}`}
+  const u=URG[dg.urgence||'bientot'];
+  return`${dangerHtml(dg)}
+   <div class="dg-sym"><p class="li-sub">Symptôme</p><p>${esc(dg.symptome)}</p></div>
+   ${dg.turns.map(t=>`<div class="dg-t"><p class="li-sub">${esc(t.q)}</p><p>${esc(t.r)}</p></div>`).join('')}
+   ${dg.causes.length?`<section class="dg-res"><p class="urg" style="background:${u[1]};color:${u[2]}">${u[0]}</p>${dg.raison?`<p class="li-sub">${esc(dg.raison)}</p>`:''}
+    <ol class="causes">${dg.causes.map(x=>`<li><b>${esc(x.cause)}</b>${x.probabilite?` <span class="li-sub">· probabilité ${esc(x.probabilite)}</span>`:''}<p class="li-sub">${esc(x.pourquoi)}</p></li>`).join('')}</ol></section>`:''}
+   ${dg.busy?'<p class="msg warn">Claude réfléchit…</p>':''}${dg.err?`<p class="msg err">${esc(dg.err)} <button class="del" data-act="dg-retry">Réessayer</button></p>`:''}
+   ${!dg.fini&&dg.q&&!dg.busy?`<form id="dg-ans" class="dg-q"><b>${esc(dg.q.q)}</b>
+    ${dg.q.choix.length?`<div class="chips">${dg.q.choix.map(x=>`<button type="button" data-ans="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+    <div class="dg-row"><input id="dg-a" placeholder="Ou répondez avec vos mots" autocomplete="off">${mic}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">Répondre</button><button type="button" class="btn ghost" data-act="dg-end">Terminer</button></div></form>`:''}
+   ${dg.fini?`<section class="sum" style="margin-top:16px"><b>Résumé pour le garagiste</b><pre class="resume">${esc(dg.resume)}</pre>
+    <p class="li-sub">${dg.saved?'Enregistré dans l\'historique.':dg.saveErr?'Pas enregistré : '+esc(dg.saveErr):''}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="del" data-act="dg-copy">Copier</button><button class="del" data-act="dg-dl">Télécharger</button><button class="del" data-act="dg-new">Nouveau diagnostic</button></div><div id="dg-out"></div></section>`:''}
+   ${foot}`;
+}
+function diagList(){const L=[...S.diags].sort((a,b)=>a.date<b.date?1:-1).slice(0,3);if(!L.length)return'';
+  return`<h2 style="margin-top:24px">Derniers diagnostics</h2><ul class="list">${L.map(d=>`<li><div><p>${esc(d.titre)}</p><p class="li-sub">${fdate(d.date)}</p></div><span class="urg sm" style="background:${URG[d.urgence]?.[1]};color:${URG[d.urgence]?.[2]}">${URG[d.urgence]?.[0]||''}</span><span></span></li>`).join('')}</ul><p class="note"><a href="#" data-tab="history" data-ht="diag">Tout l'historique</a></p>`}
+function renderDiag(){const box=$('#dg');if(!box||S.tab!=='diag')return;box.innerHTML=diagHtml();bindDiag()}
+function bindDiag(){
+  const st=$('#dg-start'),an=$('#dg-ans'),inp=$('#dg-in')||$('#dg-a');S.dtarget=inp;
+  const warn=()=>{const w=$('#dg-warn');if(!w)return;const g=guard(inp.value);w.innerHTML=g.length?dangerHtml({danger:g}):''};
+  if(st){inp.addEventListener('input',warn);warn();
+    st.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){inp.value=b.dataset.ex;warn();inp.focus()}});
+    $('#dg-ph')?.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;S.voyant=await shrink(f);const th=$('#dg-th');th.src=URL.createObjectURL(S.voyant);th.hidden=false;if(!inp.value)inp.value='Ce voyant est allumé'});
+    st.addEventListener('submit',e=>{e.preventDefault();const s=inp.value.trim();if(!s){inp.focus();return}stopDict();
+      S.dg={date:iso(TODAY),symptome:s.slice(0,400),turns:[],causes:[],danger:guard(s),urgence:null,voyant:S.voyant||null,offline:!S.sample};S.voyant=null;diagStep()});}
+  if(an){const send=r=>{r=String(r||'').trim();if(!r)return;stopDict();S.dg.turns.push({q:S.dg.q.q,r:r.slice(0,300)});S.dg.q=null;diagStep()};
+    an.querySelector('.chips')?.addEventListener('click',e=>{const b=e.target.closest('[data-ans]');if(b)send(b.dataset.ans)});
+    an.addEventListener('submit',e=>{e.preventDefault();send($('#dg-a').value)});}
+}
+/* dictée */
+let dictBase='';
+function startDict(){const d=S.dict,el=S.dtarget;if(!d||!el)return;dictBase=el.value?el.value.replace(/\s*$/,' '):'';
+  d.start().catch(err=>{S.listening=false;if(err?.code==='not_granted'){S.dict=null}const b=$('[data-act=mic]');if(S.tab==='diag')renderDiag();});S.listening=true;document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.add('on');b.setAttribute('aria-pressed','true');b.lastChild.textContent='Écoute…'})}
+function stopDict(){if(S.listening&&S.dict){S.dict.stop().catch(()=>{})}S.listening=false}
+function wireDict(d){S.dict=d;
+  d.onPartial?.(({text})=>{const el=S.dtarget;if(el&&el.isConnected){el.value=dictBase+text;el.dispatchEvent(new Event('input'))}});
+  d.onFinal?.(({text})=>{const el=S.dtarget;if(el&&el.isConnected){dictBase=(dictBase+text).replace(/\s*$/,' ');el.value=dictBase;el.dispatchEvent(new Event('input'))}});
+  d.onState?.(({state})=>{const on=state==='listening';if(S.listening!==on){S.listening=on;document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'Écoute…':'Voix'})}});
+  if(S.tab==='diag'&&S.status==='ready')renderDiag();
+}
+async function copyText(t,out){try{await navigator.clipboard.writeText(t);out.innerHTML='<p class="msg ok">Copié.</p>'}catch{out.innerHTML=`<p class="msg warn">Copie bloquée ici : sélectionnez le texte ci-dessous.</p><textarea rows="6" readonly>${esc(t)}</textarea>`;out.querySelector('textarea').select()}}
 
 /* ---------- graphique ---------- */
 let ro=null;
@@ -972,6 +1351,9 @@ function bindEnt(){
     const prix=g('prix').value===''?null:Number(g('prix').value.replace(',','.')),km=g('km').value===''?null:Number(g('km').value);
     const errs=[];if(!x.date||toT(x.date)>TODAY)errs.push('Indiquez une date passée.');if(!x.libelle)errs.push('Décrivez l\'intervention.');
     if(prix!=null&&!(prix>=0&&prix<20000))errs.push('Prix invalide.');
+    const H=S.planDoc?.huile,nk=t=>String(t||'').toLowerCase().replace(/[\s.\-]/g,'');
+    if(!errs.length&&/vidange|huile/i.test(x.categorie+' '+x.libelle)&&H&&(H.norme||H.viscosite)&&!$('#e-oil')?.checked){const miss=[H.viscosite&&!nk(x.details).includes(nk(H.viscosite))&&'la viscosité '+H.viscosite,H.norme&&!nk(x.details).includes(nk(H.norme))&&'la norme '+H.norme].filter(Boolean);
+      if(miss.length){out.innerHTML=`<p class="msg warn">L'huile saisie ne mentionne pas ${esc(miss.join(' ni '))} recommandée${miss.length>1?'s':''} pour votre voiture. Vérifiez le bidon ou la facture.</p><label class="check"><input type="checkbox" id="e-oil"> L'huile utilisée est quand même conforme</label>`;return}}
     if(km!=null){const c=check(x.date,km);if(!Number.isInteger(km)||km<0)errs.push('Kilométrage invalide.');else{const lo=[...sorted()].reverse().find(r=>r.date<=x.date),hi=sorted().find(r=>r.date>x.date);if(lo&&km<lo.km||hi&&km>hi.km)errs.push(c.errs[0]||'Kilométrage incohérent avec vos relevés.')}}
     if(errs.length){out.innerHTML=errs.map(t=>`<p class="msg err">${esc(t)}</p>`).join('');return}
     if(prix!=null)x.prix=Math.round(prix*100)/100;if(km!=null)x.km=km;Object.keys(x).forEach(k=>x[k]===''&&delete x[k]);
@@ -1047,8 +1429,24 @@ function bindCar(first){
   });
 }
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-tab],[data-mode],[data-del],[data-delfuel],[data-delent],[data-htab],[data-pk],[data-pnav],[data-pm],[data-tv],[data-route]');if(!t)return;
-  if(t.dataset.tab){S.tab=t.dataset.tab;S.armed=null;render();scrollTo(0,0)}
+  const t=e.target.closest('[data-tab],[data-mode],[data-del],[data-delfuel],[data-delent],[data-deldiag],[data-htab],[data-pk],[data-pnav],[data-pm],[data-tv],[data-route],[data-act],[data-ics],[data-fait]');if(!t)return;
+  if(t.dataset.tab){e.preventDefault();if(S.tab==='diag')stopDict();S.tab=t.dataset.tab;if(t.dataset.ht)S.htab=t.dataset.ht;S.armed=null;render();scrollTo(0,0)}
+  else if(t.dataset.ics){exportIcs(t.dataset.ics)}
+  else if(t.dataset.fait){const it=S.planDoc.items.find(x=>x.k===t.dataset.fait);S.prefill={cat:PIECES[it.k]?.cat||'Autre',lib:it.nom};S.mode='entretien';S.tab='add';render();scrollTo(0,0)}
+  else if(t.dataset.act){const a=t.dataset.act;
+    if(a==='plan-ai')proposePlan(t);
+    else if(a==='plan-def'){S.draft={source:'defaut',items:defaultPlan(S.car).map(x=>({...x,ok:false})),huile:{}};render();scrollTo(0,0)}
+    else if(a==='plan-edit'){S.draft={source:S.planDoc.source,items:S.planDoc.items.map(x=>({...x,ok:true})),huile:{...(S.planDoc.huile||{})}};render();scrollTo(0,0)}
+    else if(a==='dr-all'){S.draft.items.forEach(x=>x.ok=true);render()}
+    else if(a==='dr-cancel'){S.draft=null;render();scrollTo(0,0)}
+    else if(a==='mic'){S.listening?stopDict():startDict();if(!S.listening)document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.remove('on');b.lastChild.textContent='Voix'})}
+    else if(a==='dg-end'){stopDict();S.dg.q=null;finishDiag().then(renderDiag);S.dg.fini=true;renderDiag()}
+    else if(a==='dg-retry')diagStep();
+    else if(a==='dg-new'){S.dg=null;renderDiag()}
+    else if(a==='dg-copy')copyText(S.dg.resume,$('#dg-out'));
+    else if(a==='dg-dl'){const r=await saveFile(`diagnostic-${S.dg.date}.txt`,S.dg.resume,$('#dg-out'));if(r==='link')$('#dg-out').innerHTML=''}
+    else if(a==='wk-copy')copyText(wkText(weekly()),$('#wk-out'));
+    else if(a==='wk-dl'){const W=weekly();await saveFile(`resume-semaine-${iso(TODAY)}.txt`,wkText(W),$('#wk-out'))}}
   else if(t.dataset.mode){e.preventDefault();S.mode=t.dataset.mode;S.photo=null;S.plan=null;render()}
   else if(t.dataset.htab){S.htab=t.dataset.htab;S.armed=null;render()}
   else if(t.dataset.tv){S.tview=t.dataset.tv;render()}
@@ -1056,6 +1454,7 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.pk){setKind(t.dataset.pk)}
   else if(t.dataset.pnav){shiftPer(+t.dataset.pnav)}
   else if(t.dataset.pm){S.per={kind:'mois',ref:+t.dataset.pm};render()}
+  else if(t.dataset.deldiag){const id=t.dataset.deldiag;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delDiag(id)}catch{}render()}
   else if(t.dataset.delent){const id=t.dataset.delent;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delEnt(id)}catch{}render()}
   else if(t.dataset.delfuel){const id=t.dataset.delfuel;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delFuel(id)}catch{}render()}
   else if(t.dataset.del){const id=t.dataset.del;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.del(id)}catch{}render()}

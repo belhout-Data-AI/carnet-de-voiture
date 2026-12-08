@@ -1,6 +1,6 @@
 # Carnet de voiture — agent IA pour suivre sa voiture sur téléphone
 
-Une application web mobile qui tient le carnet de bord d'une voiture : kilométrage, prévisions, pleins et consommation, entretiens, coût mensuel et carte des trajets. Claude lit les photos du compteur et des tickets de carburant, et la personne valide avant tout enregistrement.
+Une application web mobile qui tient le carnet de bord d'une voiture : kilométrage, prévisions, pleins et consommation, entretiens, coût mensuel, carte des trajets, plan d'entretien avec rappels dans l'agenda et diagnostic de panne guidé à la voix. Claude lit les photos du compteur et des tickets de carburant, et la personne valide avant tout enregistrement.
 
 **[Voir la démo en ligne](https://belhoutmohamedmoetez-ship-it.github.io/carnet-de-voiture/)** · données fictives, rien n'est enregistré
 
@@ -8,6 +8,8 @@ Une application web mobile qui tient le carnet de bord d'une voiture : kilométr
   <img src="docs/captures/accueil.png" width="200" alt="Accueil : compteur, prévisions, coût mensuel">
   <img src="docs/captures/trajets.png" width="200" alt="Carte des trajets interactive">
   <img src="docs/captures/voiture.png" width="200" alt="Fiche voiture avec modèle 3D">
+  <img src="docs/captures/entretien.png" width="200" alt="Plan d'entretien avec états et rappels agenda">
+  <img src="docs/captures/diagnostic.png" width="200" alt="Diagnostic guidé avec garde-fou de sécurité">
   <img src="docs/captures/accueil-sombre.png" width="200" alt="Accueil en mode sombre">
 </p>
 
@@ -19,10 +21,12 @@ Savoir combien on roule, quand faire la vidange ou ce que coûte vraiment sa voi
 
 | Écran | Fonctions |
 |---|---|
-| **Accueil** | Compteur kilométrique, km du mois, prévision du trimestre et de l'année avec fourchette basse/haute, consommation L/100 km, coût de la voiture par mois (carburant, entretien, assurance) avec sélecteur Mois / Trimestre / Année |
+| **Accueil** | Compteur kilométrique, km du mois, prévision du trimestre et de l'année avec fourchette basse/haute, consommation L/100 km, coût de la voiture par mois (carburant, entretien, assurance) avec sélecteur Mois / Trimestre / Année, prochain entretien, résumé de la semaine |
 | **Ajouter** | Quatre façons de saisir les km : photo du compteur lue par Claude, ticket de carburant lu par Claude, import de l'historique Google Maps (Takeout, Android, iPhone), saisie manuelle |
+| **Entretien** | Plan d'entretien du modèle (proposé par Claude ou plan type, validé ligne par ligne), échéance au premier atteint entre km et date (date estimée avec la prévision), états OK / bientôt / en retard, export `.ics` avec rappel 7 jours avant, huile recommandée et contrôle de la norme à la saisie d'une vidange |
+| **Diagnostic** | Conversation guidée, une question à la fois, saisie au clavier ou à la voix (dictée) et photo d'un voyant ; 2 à 3 causes probables et niveau d'urgence ; résumé pour le garagiste enregistré dans l'historique |
 | **Trajets** | Carte SVG interactive (zoom au doigt, pan, info-bulles), trajets fréquents, lieux, statistiques, bouton « Rejouer les trajets », conseil filtre à particules si beaucoup de trajets courts |
-| **Historique** | Onglets Relevés / Pleins / Entretiens, graphique des km cumulés avec projection en pointillés et curseur au doigt |
+| **Historique** | Onglets Relevés / Pleins / Entretiens / Diagnostics, graphique des km cumulés avec projection en pointillés et curseur au doigt |
 | **Ma voiture** | Fiche (marque, modèle, carrosserie, motorisation, couleur, assurance) et aperçu 3D à la couleur choisie : vrai modèle glTF pour la Peugeot 207, miniature aux proportions réelles pour les autres modèles |
 
 ### Les choix qui comptent
@@ -30,13 +34,16 @@ Savoir combien on roule, quand faire la vidange ou ce que coûte vraiment sa voi
 - **L'IA propose, la personne valide.** Chaque lecture de photo s'affiche avec un niveau de confiance avant d'être enregistrée, et un contrôle de cohérence refuse un kilométrage inférieur au précédent ou un saut irréaliste.
 - **Une prévision simple et expliquée.** Moyenne de km par jour pondérée vers les semaines récentes, avec une fourchette plutôt qu'un chiffre unique.
 - **Plusieurs sources, sans doublons.** Un ticket avec kilométrage crée aussi un relevé ; l'import Maps ne garde que les trajets en voiture et ajoute un relevé estimé par semaine.
+- **Des garde-fous de sécurité indépendants de l'IA.** Les signes de danger (freins, direction, fumée, voyant huile ou température, odeur de carburant) sont détectés dans le texte par la page elle-même, négations comprises, et affichent tout de suite « arrêtez-vous et appelez une dépanneuse » ; l'IA ne peut que relever l'urgence, jamais la baisser, et ne conseille aucune réparation dangereuse. Sans Claude (démo), un moteur de règles prend le relais.
+- **Un résumé chaque lundi.** Une tâche planifiée lit la base le lundi matin et envoie une notification sur le téléphone : km de la semaine, prévision, entretiens à venir, relevé à faire.
 - **Pensé pour le téléphone.** Une seule colonne, barre d'onglets en bas, zones sûres de l'écran respectées, mode sombre automatique, animations désactivées si l'utilisateur réduit les mouvements.
 
 ## Stack technique
 
-- **HTML, CSS et JavaScript sans framework**, en un seul fichier (`index.html`, environ 1 000 lignes)
-- **Claude** (Anthropic) dans la page : lecture d'images en JSON structuré (compteur, ticket de carburant)
-- **Base de données de l'artefact Claude** : collections `car`, `readings`, `fuel`, `entretiens`, `trajets`, synchronisées en temps réel entre appareils
+- **HTML, CSS et JavaScript sans framework**, en un seul fichier (`index.html`, environ 1 300 lignes)
+- **Claude** (Anthropic) dans la page : lecture d'images en JSON structuré (compteur, ticket de carburant, voyant), plan d'entretien du modèle, diagnostic conversationnel
+- **Dictée vocale** et **téléchargements** (fichiers `.ics`, résumés `.txt`) fournis par la plateforme des artefacts
+- **Base de données de l'artefact Claude** : collections `car`, `readings`, `fuel`, `entretiens`, `trajets`, `plan`, `diagnostics`, synchronisées en temps réel entre appareils
 - **three.js r128** + GLTFLoader pour la 3D ; modèle converti depuis Blender par un script Python (`outils/blend_export.py`)
 - **Graphiques et carte en SVG fait main** : aucune bibliothèque de graphiques ni de tuiles cartographiques
 - Polices Barlow et Barlow Semi Condensed, inspirées de la signalisation routière française
@@ -76,9 +83,9 @@ docs/captures/          captures d'écran
 
 - [x] Fiche voiture, relevés (photo, ticket, Google Maps, manuel), prévisions
 - [x] Pleins et consommation, entretiens, coût mensuel, carte des trajets
-- [ ] Plan d'entretien du modèle avec rappels dans l'agenda (.ics)
-- [ ] Diagnostic guidé par la voix, avec garde-fous de sécurité
-- [ ] Résumé hebdomadaire envoyé le lundi matin
+- [x] Plan d'entretien du modèle avec rappels dans l'agenda (.ics)
+- [x] Diagnostic guidé par la voix, avec garde-fous de sécurité
+- [x] Résumé hebdomadaire envoyé le lundi matin
 
 ## Crédits et licences
 
