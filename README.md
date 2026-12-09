@@ -2,7 +2,7 @@
 
 Une application web mobile qui tient le carnet de bord d'une voiture : kilométrage, prévisions, pleins et consommation, entretiens, coût mensuel, carte des trajets, plan d'entretien avec rappels dans l'agenda et diagnostic de panne guidé à la voix. Claude lit les photos du compteur et des tickets de carburant, et la personne valide avant tout enregistrement.
 
-**[Voir la démo en ligne](https://belhoutmohamedmoetez-ship-it.github.io/carnet-de-voiture/)** · données fictives, rien n'est enregistré
+**[Voir la démo en ligne](https://belhout-data-ai.github.io/carnet-de-voiture/)** · données fictives, rien n'est enregistré
 
 <p>
   <img src="docs/captures/accueil.png" width="200" alt="Accueil : compteur, prévisions, coût mensuel">
@@ -61,7 +61,7 @@ Le même fichier sert aux deux : sans environnement Claude, la page passe d'elle
 ## Lancer la démo en local
 
 ```bash
-git clone https://github.com/belhoutmohamedmoetez-ship-it/carnet-de-voiture.git
+git clone https://github.com/belhout-Data-AI/carnet-de-voiture.git
 cd carnet-de-voiture
 python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
